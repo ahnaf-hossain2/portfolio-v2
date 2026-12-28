@@ -42,7 +42,9 @@
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/sections.css">
   <link rel="stylesheet" href="assets/css/simulator.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
   <link rel="modulepreload" href="assets/js/theme.js">
+  <link rel="modulepreload" href="assets/js/hero.js">
   <link rel="modulepreload" href="assets/js/motion.js">
   <link rel="modulepreload" href="assets/js/ticker.js">
   <link rel="modulepreload" href="assets/js/taskflow-demo.js">
@@ -100,47 +102,87 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero: one program that the scroll pulls apart into screen, logic and data.
+         Without JavaScript or with reduced motion it is a normal, static section. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <h1 class="hero__name" id="hero-title"><span class="hero__line"><span class="hero__line-in">Ahnaf</span></span> <span class="hero__line"><span class="hero__line-in">Hossain</span></span></h1>
-          <p class="hero__role rise">Software Developer <span class="hero__sep" aria-hidden="true">|</span><span class="visually-hidden">and</span> CSE Student</p>
-          <p class="hero__lead rise">I build Python tools and desktop applications: a client&ndash;server task manager, a Windows app on SQL Server and a Java Swing app so far. I'm open to freelance work in Python development, desktop applications and general programming projects.</p>
-          <div class="hero__actions rise">
-            <a class="button button--primary" href="#projects">Explore my work
-              <svg class="button__icon button__icon--down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-            </a>
-            <a class="button" href="https://github.com/ahnaf-hossain2">GitHub
-              <svg class="button__icon button__icon--out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-            <a class="button" href="https://www.linkedin.com/in/md-ahnaf-hossain-405363339/">LinkedIn
-              <svg class="button__icon button__icon--out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
+      <div class="hero__pin">
+        <div class="container hero__stage">
+          <h1 class="hero__name" id="hero-title"><span class="hero__word">Ahnaf</span> <span class="hero__word">Hossain</span></h1>
+          <p class="hero__verdict">Screen, logic, data. <span>I build all three.</span></p>
+
+          <div class="hero__intro">
+            <p class="hero__role">Software developer and CSE student in Dhaka. I build desktop apps in Python, C# and Java.</p>
+            <p class="hero__lead">Open to freelance work in Python development, desktop applications and general programming projects.</p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#projects">Explore my work
+                <svg class="button__icon button__icon--down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </a>
+              <a class="text-link" href="https://github.com/ahnaf-hossain2">GitHub</a>
+              <a class="text-link" href="https://www.linkedin.com/in/md-ahnaf-hossain-405363339/">LinkedIn</a>
+            </div>
+            <p class="hero__cue" aria-hidden="true">Scroll to take the program apart</p>
+          </div>
+
+          <div class="rig">
+            <svg class="rig__wires" aria-hidden="true" focusable="false">
+              <path class="rig__wire" pathLength="1"/>
+              <circle class="rig__packet" r="5"/>
+            </svg>
+
+            <article class="layer layer--screen" aria-labelledby="l-screen">
+              <header class="layer__bar">
+                <span class="layer__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <h2 class="layer__title" id="l-screen">Screen</h2>
+                <span class="layer__with">PyQt6, WinForms, Swing</span>
+              </header>
+              <div class="layer__body me">
+                <img class="me__photo"
+                  src="assets/img/ahnaf-720.webp"
+                  srcset="assets/img/ahnaf-480.webp 480w, assets/img/ahnaf-720.webp 720w"
+                  sizes="(min-width: 56rem) 23rem, 8rem"
+                  width="720" height="900"
+                  fetchpriority="high" decoding="async"
+                  alt="Portrait of Ahnaf Hossain in a dark suit and blue waistcoat, standing against a grey wall.">
+                <div class="me__info">
+                  <p class="me__open"><span class="dot" aria-hidden="true"></span>Open to freelance work</p>
+                  <p class="me__place">Dhaka, Bangladesh<span id="local-time-wrap" hidden>, <time id="local-time"></time></span></p>
+                </div>
+              </div>
+            </article>
+
+            <article class="layer layer--logic" aria-labelledby="l-logic">
+              <header class="layer__bar">
+                <span class="layer__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <h2 class="layer__title" id="l-logic">Logic</h2>
+                <span class="layer__with">TaskFlow</span>
+              </header>
+              <div class="layer__body net">
+                <div class="net__map" role="img" aria-label="One admin server connected to two client apps">
+                  <span class="net__node net__node--server">Admin server</span>
+                  <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M100 0C100 36 46 24 46 60M100 0C100 36 154 24 154 60"/></svg>
+                  <span class="net__node">Client 1</span>
+                  <span class="net__node">Client 2</span>
+                </div>
+                <p class="layer__note">TCP sockets and threads keep every client updated in real time.</p>
+              </div>
+            </article>
+
+            <article class="layer layer--data" aria-labelledby="l-data">
+              <header class="layer__bar">
+                <span class="layer__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <h2 class="layer__title" id="l-data">Data</h2>
+                <span class="layer__with">Three projects</span>
+              </header>
+              <div class="layer__body">
+                <dl class="store">
+                  <div><dt>Food Safety</dt><dd class="store__what">Food items, additives, complaints</dd><dd class="store__in">SQL Server</dd></div>
+                  <div><dt>GYM members</dt><dd class="store__what">Name, phone number, address</dd><dd class="store__in">File on disk</dd></div>
+                  <div><dt>TaskFlow</dt><dd class="store__what">Settings, client data, messages</dd><dd class="store__in">JSON</dd></div>
+                </dl>
+              </div>
+            </article>
           </div>
         </div>
-
-        <figure class="hero__photo rise" data-parallax>
-          <div class="hero__plate">
-          <div class="hero__frame glass">
-            <img
-              src="assets/img/ahnaf-720.webp"
-              srcset="assets/img/ahnaf-480.webp 480w, assets/img/ahnaf-720.webp 720w"
-              sizes="(min-width: 56rem) 26rem, 18rem"
-              width="720" height="900"
-              fetchpriority="high" decoding="async"
-              alt="Portrait of Ahnaf Hossain in a dark suit and blue waistcoat, standing against a grey wall.">
-          </div>
-          </div>
-          <p class="hero__chip hero__chip--place glass">
-            <span class="dot dot--flag" aria-hidden="true"></span>
-            <span>Dhaka, Bangladesh<span id="local-time-wrap" hidden>, <time id="local-time"></time></span></span>
-          </p>
-          <p class="hero__chip hero__chip--work glass">
-            <span class="dot dot--accent" aria-hidden="true"></span>
-            <span>Open to freelance work</span>
-          </p>
-        </figure>
       </div>
     </section>
 

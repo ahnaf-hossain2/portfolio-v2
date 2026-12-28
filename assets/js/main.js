@@ -4,6 +4,7 @@
 import { initTheme } from "./theme.js";
 import { initReveal, initNav, initPointer, initClock } from "./motion.js";
 import { initTicker } from "./ticker.js";
+import { initHero } from "./hero.js";
 import { initContact } from "./contact.js";
 import { initTaskflowDemo } from "./taskflow-demo.js";
 
@@ -12,6 +13,7 @@ const start = (name, fn) => {
 };
 
 start("theme", initTheme);
+start("hero", initHero);
 start("clock", initClock);
 start("navigation", initNav);
 start("pointer effects", initPointer);

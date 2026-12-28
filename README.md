@@ -17,9 +17,11 @@ robots.txt, sitemap.xml Search engine files
 assets/css/tokens.css   Colours, sizes and the font (light and dark side by side)
 assets/css/base.css     Reset, typography, layout basics, ambient background
 assets/css/components.css  Glass, buttons, tags, app window, scroll reveal
-assets/css/sections.css Header, hero, ticker, about, projects, skills, journey, resume, contact
+assets/css/hero.css     The hero: one app window that scrolling splits into screen, logic, data
+assets/css/sections.css Header, ticker, about, projects, skills, journey, resume, contact
 assets/css/simulator.css   The TaskFlow simulation
 assets/js/main.js       Starts each feature on its own, so one failure never stops the rest
+assets/js/hero.js       Drives the hero from the scroll position
 assets/js/theme.js      Light/dark toggle (follows the system until you choose)
 assets/js/motion.js     Scroll reveal, current-section highlight, progress line, pointer light, Dhaka clock
 assets/js/ticker.js     Technology ticker pause button and "where I used it" caption

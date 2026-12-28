@@ -1,5 +1,5 @@
 // Scroll-linked behaviour: reveal on scroll, active nav link, progress line,
-// pointer light on glass cards and the hero parallax. All of it is skipped or
+// and pointer light on glass cards. All of it is skipped or
 // reduced when the visitor asks for less motion.
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -77,22 +77,6 @@ export function initPointer() {
     spot.style.setProperty("--mx", `${event.clientX - rect.left}px`);
     spot.style.setProperty("--my", `${event.clientY - rect.top}px`);
   }, { passive: true });
-
-  // A small parallax on the hero portrait.
-  const hero = document.querySelector("[data-parallax]");
-  if (!hero || reduceMotion.matches) return;
-  const area = document.querySelector(".hero");
-  area.addEventListener("pointermove", (event) => {
-    const rect = area.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    hero.style.setProperty("--px", x.toFixed(3));
-    hero.style.setProperty("--py", y.toFixed(3));
-  }, { passive: true });
-  area.addEventListener("pointerleave", () => {
-    hero.style.setProperty("--px", "0");
-    hero.style.setProperty("--py", "0");
-  });
 }
 
 export function initClock() {
