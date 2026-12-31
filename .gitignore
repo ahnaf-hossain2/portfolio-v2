@@ -1,8 +1,4 @@
-# macOS and editor files
 .DS_Store
 Thumbs.db
-.vscode/
-.idea/
-
-# Dependencies and build output (this site has none, but keep them out if added later)
 node_modules/
+*.log

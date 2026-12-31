@@ -1,79 +1,61 @@
-# Ahnaf Hossain portfolio
+# Ahnaf Hossain, portfolio (version 2)
 
-Live site: https://ahnaf-hossain2.github.io/
+A black-and-white portfolio built with plain HTML, CSS and JavaScript. There is no build step and no dependencies. Open `index.html` through any static server, or publish the folder with GitHub Pages or Vercel.
 
-A one-page portfolio in plain HTML, CSS and a little JavaScript (ES modules). There is no build step and no dependencies, so GitHub Pages serves the files as they are.
+Live address (GitHub Pages): `https://ahnaf-hossain2.github.io/portfolio-v2/`
 
-The design is dark-first with a light theme, glass surfaces, a moving technology ticker and an interactive TaskFlow simulation. Everything respects `prefers-reduced-motion`, and the page content still works with JavaScript off.
+## What is on the page
 
-## Structure
+- A hero with a portrait drawn from code characters. The characters decode into the face on load and light up near the mouse. A button switches to the real photo.
+- A strip of languages that can be paused.
+- About, services, three featured projects, skills, journey, resume and contact sections.
+- A TaskFlow simulation you can use in the browser.
+- A small terminal (`help`, `projects`, `skills`, `contact`, `theme light`).
+- Dark theme by default, with a light theme toggle.
+
+## Folder map
 
 ```
-index.html              The page (all content lives here)
-404.html                Page shown for unknown addresses
-favicon.svg             Browser tab icon
-apple-touch-icon.png    Home-screen icon on iPhone and iPad
-robots.txt, sitemap.xml Search engine files
-assets/css/tokens.css   Colours, sizes and the font (light and dark side by side)
-assets/css/base.css     Reset, typography, layout basics, ambient background
-assets/css/components.css  Glass, buttons, tags, app window, scroll reveal
-assets/css/hero.css     The hero: one app window that scrolling splits into screen, logic, data
-assets/css/sections.css Header, ticker, about, projects, skills, journey, resume, contact
-assets/css/simulator.css   The TaskFlow simulation
-assets/js/main.js       Starts each feature on its own, so one failure never stops the rest
-assets/js/hero.js       Drives the hero from the scroll position
-assets/js/theme.js      Light/dark toggle (follows the system until you choose)
-assets/js/motion.js     Scroll reveal, current-section highlight, progress line, pointer light, Dhaka clock
-assets/js/ticker.js     Technology ticker pause button and "where I used it" caption
-assets/js/contact.js    "Copy address" button
-assets/js/taskflow-demo.js  The browser simulation of TaskFlow
-assets/img/             Portrait (WebP) and the 1200x630 link-preview image
-assets/fonts/           Archivo variable font (SIL Open Font License, see OFL.txt)
-resume/                 Put the resume PDF here
+index.html            the page
+404.html              page shown for unknown addresses
+assets/css/           tokens (colours, fonts), base, sections, simulator
+assets/js/            one small module per feature, started by main.js
+assets/js/portrait-data.js   brightness grid for the portrait (generated)
+assets/img/           photo, share image, project screenshots
+assets/fonts/         Archivo variable font (SIL Open Font License)
+resume/               put the resume PDF here
+tools/make-portrait.py       rebuilds portrait-data.js from a photo
 ```
 
-## Run it on your computer
+## Things still to add
 
-```bash
-python3 -m http.server 8000
+| What | Where to put it | Then |
+| --- | --- | --- |
+| TaskFlow screenshot | `assets/img/projects/taskflow.webp` | replace the placeholder block in `index.html` (the comment beside it has the code) |
+| Food Safety screenshot | `assets/img/projects/food-safety.webp` | same |
+| GYM Member Management screenshot | `assets/img/projects/gym-members.webp` | same |
+| Resume PDF | `resume/Ahnaf-Hossain-Resume.pdf` | replace the "Resume PDF coming soon" button (comment beside it) |
+
+## Changing the portrait
+
+```
+pip install pillow numpy
+python3 tools/make-portrait.py path/to/photo.png > assets/js/portrait-data.js
 ```
 
-Then open http://localhost:8000. Opening `index.html` by double-click also works, but a local server matches GitHub Pages more closely.
+Also save a resized copy of the photo as `assets/img/ahnaf-640.webp`. It is shown without JavaScript and by the "Show photo" button.
 
-## Placeholders to replace
+## Search engines
 
-Every placeholder is marked `PLACEHOLDER` in a comment in `index.html` and shows visible text on the page. Search the file for `data-placeholder` to find them all.
+`index.html` has `<meta name="robots" content="noindex">` so this version does not compete with the first site in search results. Delete that line when you want this version listed.
 
-| What | Where | What to do |
-|---|---|---|
-| Screenshot of TaskFlow | `index.html`, TaskFlow card | Save a 1280x800 WebP as `assets/img/projects/taskflow.webp`, then swap in the `<img>` from the comment |
-| Screenshot of Food Safety Application | `index.html`, Food Safety card | Same, as `assets/img/projects/food-safety.webp` |
-| Screenshot of GYM Member Management | `index.html`, GYM card | Same, as `assets/img/projects/gym-members.webp` |
-| Resume PDF | `index.html`, Resume section | Save as `resume/Ahnaf-Hossain-Resume.pdf`, then swap in the link from the comment |
+## Publishing
 
-Convert screenshots to WebP at quality 80 so each stays well under 100 KB.
+- **GitHub Pages:** Settings, Pages, deploy from branch `main`, folder `/ (root)`.
+- **Vercel:** import the repository, leave the framework as "Other", leave the build command empty.
 
-## Editing content
-
-- **Colours:** change the variables in `assets/css/tokens.css`. Each one has a light and a dark value in `light-dark(light, dark)`.
-- **Technology ticker:** edit the two identical `<ul class="ticker__track">` lists in `index.html`. The second list is a copy for the endless loop, so change both.
-- **Journey:** each `<li class="journey__item">` is one milestone. The dates come from the commit dates of the public repositories.
-- **TaskFlow simulation:** the wording and starting task live in `assets/js/taskflow-demo.js` (`seed()`).
-
-## Backups of the earlier versions
-
-The previous versions are kept as branches, and they are also in the Git history:
-
-- `backup/original-template`: the original Colorlib-based template (commit `77738a3`)
-- `backup/glass-redesign`: the first redesign with glass effects (commit `71ecd11`)
-- `backup/minimal-v1`: the minimal light-first version (commit `6dc5868`)
-
-To bring back one old file: `git checkout backup/original-template -- path/to/file`
-
-## Deploying
-
-The site deploys from the `main` branch. In the repository go to Settings, then Pages, and set the source to "Deploy from a branch", branch `main`, folder `/ (root)`. Each push to `main` updates the site within a minute or two.
+The canonical link, share image and structured data in `index.html` use `https://ahnaf-hossain2.github.io/portfolio-v2/`. If the site moves to another address, search for that text and replace it.
 
 ## Credits
 
-The Archivo typeface is by the Archivo Project Authors and is licensed under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
+Archivo by Omnibus-Type, SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).

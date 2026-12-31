@@ -1,10 +1,11 @@
-// Entry point. Each feature is its own module and is started on its own, so
-// one failing feature never stops the others. The page works without any of it.
+// Entry point. Each feature is its own module and starts on its own, so one
+// failing feature never stops the others. The page works without any of them.
 
 import { initTheme } from "./theme.js";
-import { initReveal, initNav, initPointer, initClock } from "./motion.js";
-import { initTicker } from "./ticker.js";
-import { initHero } from "./hero.js";
+import { initPage } from "./page.js";
+import { initMarquee } from "./marquee.js";
+import { initPortrait } from "./portrait.js";
+import { initTerminal } from "./terminal.js";
 import { initContact } from "./contact.js";
 import { initTaskflowDemo } from "./taskflow-demo.js";
 
@@ -13,11 +14,9 @@ const start = (name, fn) => {
 };
 
 start("theme", initTheme);
-start("hero", initHero);
-start("clock", initClock);
-start("navigation", initNav);
-start("pointer effects", initPointer);
-start("ticker", initTicker);
+start("page", initPage);
+start("marquee", initMarquee);
+start("portrait", initPortrait);
+start("terminal", initTerminal);
 start("contact", initContact);
 start("TaskFlow demo", initTaskflowDemo);
-start("reveal", initReveal);
